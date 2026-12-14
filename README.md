@@ -1,36 +1,24 @@
-# Mon Portfolio
+# CV en ligne — Étienne Royet
 
-Un portfolio personnel simple et élégant, hébergé sur GitHub Pages.
+Page personnelle de CV, servie par GitHub Pages :
+https://etienneroyet.github.io/etienne-royet.github.io/
 
-## Structure
+Développeur backend senior (Java, Node.js, TypeScript) : architectures distribuées et event-driven, plateforme SaaS B2B, agentic engineering.
+
+## Une source, deux rendus
+
+- **À l'écran** : l'essentiel de chaque thème est visible ; le détail se déplie (`<details class="role-more">`, bouton « tout déplier »).
+- **À l'impression** (bouton « pdf » → enregistrer en PDF) : le CSS `@media print` masque les dépliants et le superflu ; le résultat tient sur **2 pages A4**, une colonne, texte sélectionnable.
+
+Toute modification de contenu doit être revérifiée à l'impression (2 pages maximum).
+
+## Fichiers
 
 ```
-portfolio-github/
-├── index.html    # Page principale
-├── style.css    # Styles CSS
-├── script.js    # Interactions JavaScript
-└── README.md    # Ce fichier
+index.html   contenu
+style.css    styles écran + @media print
+script.js    navigation, apparition au défilement, « tout déplier »
+images/      captures des projets
 ```
 
-## Personnalisation
-
-1. **Modifier le nom** : Ouvrez `index.html` et remplacez "Votre Nom" par votre prénom
-2. **Ajouter vos projets** : Dupliquez les blocs `.project-card` dans la section Projets
-3. **Changer les couleurs** : Modifiez les variables CSS dans `style.css`
-4. **Ajouter vos liens** : Remplacez les `#` par vos liens GitHub, LinkedIn, etc.
-
-## Déploiement sur GitHub Pages
-
-1. Créez un nouveau dépôt sur GitHub (nom: `votre-pseudo.github.io`)
-2. Poussez ce code vers le dépôt principal (branche `main`)
-3. Allez dans **Settings** → **Pages**
-4. Sélectionnez la branche `main` et cliquez sur Save
-5. Votre site sera disponible à `https://votre-pseudo.github.io`
-
-## Fonctionnalités
-
-- ✅ Design responsive (mobile-friendly)
-- ✅ Animations fluides au scroll
-- ✅ Navigation fluide
-- ✅ Carte de projets extensible
-- ✅ Thème personnalisable via CSS
+HTML et CSS écrits à la main, sans dépendance ni étape de build.

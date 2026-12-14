@@ -112,3 +112,15 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
       revealObserver.observe(el);
     });
 }
+
+/* --- "Tout déplier" : ouvre / referme tous les détails --- */
+const expandAllBtn = document.querySelector('[data-expand-all]');
+if (expandAllBtn) {
+  const allDetails = () => Array.from(document.querySelectorAll('details.role-more'));
+  expandAllBtn.addEventListener('click', () => {
+    const open = expandAllBtn.getAttribute('aria-pressed') !== 'true';
+    allDetails().forEach((d) => { d.open = open; });
+    expandAllBtn.setAttribute('aria-pressed', String(open));
+    expandAllBtn.textContent = open ? 'tout replier' : 'tout déplier';
+  });
+}

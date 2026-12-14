@@ -1134,6 +1134,8 @@ main { display: block; }
   gap: 1rem;
 }
 
+.approach-grid-4 { grid-template-columns: repeat(2, 1fr); }
+
 .approach-card {
   background: var(--bg-elev);
   border: 1px solid var(--border);
@@ -1511,12 +1513,89 @@ main { display: block; }
 }
 
 /* =========================================================
+   Détail dépliable, postes empilés, contact imprimé
+   ========================================================= */
+.print-only { display: none; }
+
+.role-former {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.role-steps {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.role-steps li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.8rem;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.role-step-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 0.15rem;
+}
+
+.role-more { margin-top: 0.2rem; }
+
+.role-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 0.2rem 0.6rem;
+  border: 1px dashed var(--border-mid);
+  border-radius: 4px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.role-more > summary::-webkit-details-marker { display: none; }
+.role-more > summary::before { content: '+'; color: var(--accent); font-weight: 600; }
+.role-more[open] > summary::before { content: '−'; }
+.role-more > summary:hover,
+.role-more > summary:focus-visible { color: var(--text); border-color: var(--accent); }
+.role-more > .role-list { margin-top: 0.9rem; }
+
+.btn-expand {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+  cursor: pointer;
+}
+
+.btn-expand:hover { border-color: var(--accent); }
+
+@media (max-width: 860px) {
+  .role-steps li { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+
+/* =========================================================
    Print — version PDF (light mode)
    ========================================================= */
 @media print {
   @page {
     size: A4;
-    margin: 1cm 1.4cm;
+    margin: 0.8cm 1.2cm;
   }
 
   :root {
@@ -1697,4 +1776,72 @@ main { display: block; }
 
   a { color: black; text-decoration: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
+
+  /* Une source, deux rendus : le détail dépliable et le superflu ne s'impriment pas */
+  .role-more, .btn-expand { display: none !important; }
+  .print-only { display: block; }
+  .print-contact { font-size: 8.5pt; color: #333; margin-bottom: 0.3rem; }
+  .hero-meta, .hero-stack { display: none; }
+  #contact, #info .info-block:nth-child(3), .info-block-desc { display: none; }
+  .project-screenshot, .step-list, .stack-rows { display: none; }
+  .project-meta { margin-bottom: 0.1rem; }
+  .project-summary { font-size: 8.5pt; line-height: 1.35; margin: 0; }
+  .project-card p { font-size: 8.5pt; }
+  .project-name-small { font-size: 1rem; }
+  .projects-grid { display: block; }
+  .role-steps { margin: 0 0 0.35rem; gap: 0.1rem; }
+  .role-steps li { grid-template-columns: 7.5rem 1fr; gap: 0.4rem; font-size: 8.5pt; line-height: 1.35; }
+  .role-step-date { font-size: 7.5pt; padding-top: 0.05rem; }
+  .role-former { font-size: 7.5pt; }
+  .role-section-aside { font-size: 7.5pt; }
+  .approach-grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .info-grid { grid-template-columns: repeat(3, 1fr); }
+  .role-card.role-current .role-tags { margin-top: 0.3rem; }
+  #ai .section-subtitle { margin-bottom: 0.2rem; }
+  /* Compactage pour tenir en 2 pages */
+  #experience .section-subtitle, #skills .section-subtitle, #approach .section-subtitle, #projects .section-subtitle { display: none; }
+  .skills-grid { grid-template-columns: 1fr; gap: 0.15rem; }
+  .skill-block { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.2rem 0.6rem; margin-bottom: 0; }
+  .skill-block-head { min-width: 6.5rem; margin: 0; }
+  .skill-block .skill-desc, .skill-count { display: none; }
+  .skill-block .chips { gap: 0.2rem; }
+  .chip { white-space: nowrap; }
+  .skills-extras { margin-top: 0.25rem; }
+  .skill-extra { padding: 0.3rem 0.6rem; }
+  .kv-list li { padding: 0.05rem 0; }
+  .project-tagline { display: none; }
+  .approach-num { display: none; }
+  .approach-card h3 { font-size: 0.85rem; margin-bottom: 0.15rem; }
+  .approach-card p { font-size: 8pt; margin-bottom: 0; }
+  .role-card:not(.role-current) .role-tags { display: none; }
+  .info-row-scope { display: none; }
+  .skills-extras { grid-template-columns: 1fr; gap: 0.2rem; }
+  .skill-extra { display: flex; align-items: baseline; gap: 0.6rem; }
+  .skill-extra-title { min-width: 6.5rem; margin: 0; }
+  .skill-extra .kv-list { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .skill-extra .kv-list li { display: inline; border: none; }
+  .skill-extra .kv-list code { display: none; }
+  .project-card { padding: 0.35rem 0.7rem; }
+  .project-featured .project-name { font-size: 1rem; }
+  .skill-extra .kv-list { margin: 0; }
+  .skill-extra, .skill-extra-title { min-height: 0; }
+  .project-card:not(.project-featured) .project-meta { display: none; }
+  .approach-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 0.3rem; }
+  .approach-card { padding: 0.3rem 0.6rem; }
+  #info .info-block:nth-child(4) { display: none; }
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+  .info-block { padding: 0.3rem 0.6rem; }
+  .role-list li { line-height: 1.3; margin-bottom: 0.05rem; }
+  .role-product { line-height: 1.3; margin-bottom: 0.3rem; }
+  .section { padding: 0.3rem 0 0.15rem; }
+  .print-hide { display: none; }
+  .info-block-title { margin-bottom: 0.15rem; }
+  #info .section-header { display: none; }
+  #info .info-grid { grid-template-columns: 1fr; gap: 0.15rem; }
+  #info .info-block { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.2rem 0.6rem; margin-bottom: 0; }
+  #info .info-block-title { min-width: 6.5rem; margin: 0; }
+  #info .info-block p, #info .lang-dl { display: inline; margin: 0 0.6rem 0 0; }
+  #info .lang-dl dt, #info .lang-dl dd { display: inline; margin-right: 0.3rem; }
+  .project-body, .project-featured { margin-bottom: 0.2rem; }
+  #info .info-block .info-block-desc { display: none; }
 }

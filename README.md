@@ -5,12 +5,12 @@ https://etienneroyet.github.io/etienne-royet.github.io/
 
 Développeur backend senior (Java, Node.js, TypeScript) : architectures distribuées et event-driven, plateforme SaaS B2B, agentic engineering.
 
-## Une source, deux rendus
+## Deux documents
 
-- **À l'écran** : l'essentiel de chaque thème est visible ; le détail se déplie (`<details class="role-more">`, bouton « tout déplier »).
-- **À l'impression** (bouton « pdf » → enregistrer en PDF) : le CSS `@media print` masque les dépliants et le superflu ; le résultat tient sur **2 pages A4**, une colonne, texte sélectionnable.
+- **Le site** (`index.html`) : la version longue. L'essentiel de chaque thème est visible, le détail se déplie (`<details class="role-more">`, bouton « tout déplier »).
+- **Le CV PDF** (`etienne-royet-cv.pdf`, bouton « pdf » du site) : un document à part, écrit pour être lu vite, 2 pages A4. Source `cv/cv.html`, généré par `python cv/build.py`. Principes et gabarit : [cv/README.md](cv/README.md).
 
-Toute modification de contenu doit être revérifiée à l'impression (2 pages maximum).
+Le contenu des deux est à garder cohérent à la main : une modification de fond sur le site se reporte dans `cv/cv.html`, puis on régénère le PDF.
 
 ## Fichiers
 
@@ -19,6 +19,8 @@ index.html   contenu
 style.css    styles écran + @media print
 script.js    navigation, apparition au défilement, « tout déplier »
 images/      captures des projets
+cv/          source du CV PDF (cv.html), script de génération, principes
+etienne-royet-cv.pdf   le CV PDF généré
 ```
 
-HTML et CSS écrits à la main, sans dépendance ni étape de build.
+HTML et CSS écrits à la main. Le site n'a pas d'étape de build ; seul le PDF se génère (Chrome ou Edge headless).

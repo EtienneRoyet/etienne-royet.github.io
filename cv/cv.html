@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Étienne Royet — CV — Développeur backend senior</title>
+<meta name="author" content="Étienne Royet">
+<meta name="description" content="Développeur backend senior · Java, Node.js, TypeScript · architectures distribuées · agentic engineering">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 13mm 15mm 14mm;
+    @bottom-left  { content: "Étienne Royet · CV"; font: 500 7.5pt 'Manrope', 'Segoe UI', sans-serif; color: #8A8A94; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 500 7.5pt 'Manrope', 'Segoe UI', sans-serif; color: #8A8A94; }
+  }
+  :root {
+    --ink: #17171C;
+    --ink-2: #3D3D47;
+    --muted: #6E6E78;
+    --rule: #DADAE0;
+    --accent: #0F766E;
+    --accent-soft: #EEF7F6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Manrope', 'Segoe UI', sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.42;
+    color: var(--ink-2);
+    font-feature-settings: "tnum" 0;
+  }
+  a { color: inherit; text-decoration: none; }
+  strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- En-tête ---------- */
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm;
+           padding-bottom: 3.2mm; border-bottom: 1.6pt solid var(--ink); }
+  h1 { font-size: 23pt; line-height: 1.05; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .title { margin-top: 1.4mm; white-space: nowrap; font-size: 10pt; font-weight: 600; color: var(--accent); }
+  .contact { text-align: right; font-size: 8.4pt; line-height: 1.55; color: var(--ink-2); white-space: nowrap; }
+  .contact a { color: var(--accent); font-weight: 600; }
+
+  /* ---------- Profil + chiffres ---------- */
+  .profile { margin-top: 3.6mm; font-size: 9.5pt; line-height: 1.5; color: var(--ink-2); }
+  .profile p + p { margin-top: 1.4mm; }
+  .figures { display: flex; margin-top: 3.4mm; background: var(--accent-soft); border-radius: 2mm; padding: 2.4mm 0; }
+  .figure { flex: 1; text-align: center; padding: 0 2mm; border-left: 0.6pt solid #CFE5E2; }
+  .figure:first-child { border-left: 0; }
+  .figure b { display: block; font-size: 12.5pt; font-weight: 800; color: var(--accent); line-height: 1.15; }
+  .figure span { font-size: 7.6pt; color: var(--ink-2); line-height: 1.25; display: block; margin-top: 0.4mm; }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 4.6mm; }
+  h2 { font-size: 8.4pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+       padding-bottom: 1.2mm; border-bottom: 0.6pt solid var(--rule); margin-bottom: 2.4mm; }
+
+  /* ---------- Expérience ---------- */
+  .job + .job { margin-top: 4mm; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .job-head h3 { font-size: 11pt; font-weight: 800; color: var(--ink); }
+  .job-head h3 small { font-size: 8.6pt; font-weight: 500; color: var(--muted); margin-left: 1.5mm; }
+  .date { font-size: 8.4pt; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .roles { margin-top: 1mm; }
+  .role { display: flex; justify-content: space-between; font-size: 9pt; }
+  .role b { color: var(--ink); font-weight: 700; }
+  .context { margin-top: 1.4mm; font-size: 8.7pt; color: var(--muted); line-height: 1.45; }
+
+  .theme { margin-top: 2.6mm; break-inside: avoid; }
+  .theme h4 { font-size: 9.2pt; font-weight: 800; color: var(--accent); margin-bottom: 0.8mm; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 3.4mm; }
+  li + li { margin-top: 0.9mm; }
+  li::before { content: ""; position: absolute; left: 0.4mm; top: 0.5em; width: 1.3mm; height: 1.3mm;
+               border-radius: 50%; background: var(--accent); }
+  .stack { margin-top: 2.4mm; font-size: 8.3pt; color: var(--muted); }
+  .stack b { color: var(--ink-2); font-weight: 700; }
+
+  /* ---------- Compétences ---------- */
+  .skills { display: grid; grid-template-columns: 27mm 1fr; row-gap: 1.3mm; column-gap: 3mm; }
+  .skills dt { font-weight: 800; color: var(--ink); font-size: 8.8pt; }
+  .skills dd { font-size: 8.9pt; }
+
+  /* ---------- Projets, formation ---------- */
+  .entry { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .entry + p, .entry + .desc { margin-top: 0.6mm; }
+  .entry-block + .entry-block { margin-top: 2.2mm; }
+  .entry b { color: var(--ink); font-weight: 800; font-size: 9.4pt; }
+  .entry .link { font-size: 8.3pt; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .desc { font-size: 8.9pt; }
+
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Étienne Royet</h1>
+    <div class="title">Développeur backend senior · Architectures distribuées · Agentic engineering</div>
+  </div>
+  <div class="contact">
+    <a href="mailto:etienneroyet@gmail.com">etienneroyet@gmail.com</a><br>
+    <a href="https://www.linkedin.com/in/etienne-royet">linkedin.com/in/etienne-royet</a><br>
+    <a href="https://github.com/EtienneRoyet">github.com/EtienneRoyet</a><br>
+    Rouen · Paris · remote
+  </div>
+</header>
+
+<div class="profile">
+  <p><strong>8 ans sur une plateforme SaaS B2B de gestion de flotte</strong> (Java, Node.js, TypeScript, AWS, Azure), sur ses composants les plus critiques : référent technique du reporting client et du simulateur, mises en production de ~20 services, services cloud construits de zéro, sécurité. Je challenge les solutions proposées et je suis ce que je livre jusqu'en production.</p>
+  <p>J'utilise l'IA comme <strong>levier de qualité, de productivité et de sécurité</strong> dans le développement : outillage des mises en production, garde-fous, documentation pensée pour les outils IA.</p>
+</div>
+
+<div class="figures">
+  <div class="figure"><b>8 ans</b><span>même plateforme,<br>du code à la production</span></div>
+  <div class="figure"><b>~185</b><span>mises en production<br>coordonnées</span></div>
+  <div class="figure"><b>~20</b><span>services suivis<br>jusqu'en production</span></div>
+  <div class="figure"><b>1 h 30 → 15 min</b><span>par release,<br>grâce à l'outillage IA</span></div>
+</div>
+
+<section>
+  <h2>Expérience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <h3>Michelin Connected Fleet <small>(ex-Masternaut) · Val-de-Reuil · R&amp;D Software</small></h3>
+      <span class="date">oct. 2018 — aujourd'hui</span>
+    </div>
+    <div class="roles">
+      <div class="role"><span><b>Développeur senior · Specialism Lead</b> — référent technique du reporting client et du simulateur</span><span class="date">2022 — auj.</span></div>
+      <div class="role"><span><b>Développeur</b> — cœur de plateforme Java et premiers services AWS</span><span class="date">2018 — 2022</span></div>
+    </div>
+    <p class="context">Plateforme de gestion de flotte (suivi, chaîne du froid, maintenance, éco-conduite, véhicules électriques, remorques connectées) : ingestion et traitement continu des données de milliers de véhicules. Équipe de 9 : 4 dev, 2 testeurs, PO, Scrum Master, DevOps.</p>
+
+    <div class="theme">
+      <h4>Plateforme de reporting client · référent technique</h4>
+      <ul>
+        <li><strong>Faire vivre une plateforme critique dans la durée</strong> : 2 montées de version majeures, la 3<sup>e</sup> en cours, migration CentOS → Rocky Linux 9 partout, ~73 mises en production.</li>
+        <li><strong>Concevoir l'architecture</strong> : plateforme rendue multi-instance (migration et rollback des clients entre instances), proxy de routage par client sur Azure (Application Gateway, APIM, Terraform).</li>
+        <li><strong>Simplifier le legacy</strong> : 33 389 fichiers éditeur (~4,5 M lignes) retirés du dépôt grâce à un overlay Maven, seuls les 93 fichiers personnalisés conservés.</li>
+      </ul>
+    </div>
+
+    <div class="theme">
+      <h4>Regard critique et amélioration continue</h4>
+      <ul>
+        <li><strong>Challenger les solutions proposées</strong> : une conception qui modifiait chaque endpoint et chaque template de rapport remplacée par un seul flag backend ; plus de 30 templates épargnés, fonctionnalité pour tous sans reconfiguration.</li>
+        <li><strong>Améliorer les pratiques au-delà de mon équipe</strong> : 3 causes d'échec distinguées dans les tests E2E, ce qui a révélé des tests faux ; stratégie d'automatisation des tests proposée aux équipes.</li>
+      </ul>
+    </div>
+
+    <div class="theme">
+      <h4>Services construits de zéro · AWS serverless</h4>
+      <ul>
+        <li><strong>Construire un service de bout en bout</strong> : calculateur d'itinéraires poids lourds, backend initié, premier déploiement multi-région (Amérique du Nord), versions 1.0 → 5.0.</li>
+        <li><strong>Traiter des données à forte contrainte métier</strong> : score réglementaire de freinage des remorques connectées (Kinesis → SQS → analyse Python sur Step Functions), déployé EU + US ; hypothèses de la spec vérifiées sur les données de production avant de construire.</li>
+      </ul>
+    </div>
+
+    <div class="theme">
+      <h4>Mises en production et ownership</h4>
+      <ul>
+        <li><strong>Coordonner les mises en production</strong> : ~185 mises en production coordonnées sur ~20 services (4 en 2019 → 42 en 2026) : scope, dépendances, gates CI et QA, plans de déploiement et de rollback.</li>
+        <li><strong>Gestion d'incidents de production</strong> : cause racine plutôt que contournement, données réparées et vérifiées contre la source, post-mortems sans recherche de coupable.</li>
+      </ul>
+    </div>
+
+    <div class="theme">
+      <h4>Sécurité</h4>
+      <ul>
+        <li><strong>Réagir vite, sans créer de risque</strong> : Log4Shell (3 vagues de patch en urgence), correctif de sécurité éditeur porté à la main sur une version hors support, MFA / OTP de bout en bout (développeur principal), OAuth 2 + PKCE.</li>
+      </ul>
+    </div>
+
+    <div class="theme">
+      <h4>Socle partagé · effet multiplicateur</h4>
+      <ul>
+        <li><strong>Rendre les équipes plus efficaces</strong> : librairie Java de consommation de flux Kinesis intégrée au template de tous les nouveaux services Java ; migrations menées sur 11 à 18 dépôts (Node 22, Java 21, MongoDB 8).</li>
+      </ul>
+    </div>
+
+
+    <p class="stack"><b>Stack</b> · Java, Spring, Node.js, TypeScript, Python, VueJS, MongoDB, MySQL, AWS (Lambda, Kinesis, SQS, Step Functions), Azure (APIM, Application Gateway), Terraform, Chef, Jenkins, JasperReports</p>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <h3>Infotel <small>· alternance · mission BNP Paribas</small></h3>
+      <span class="date">sept. 2017 — juin 2018</span>
+    </div>
+    <p class="desc" style="margin-top:1mm">Migration d'applications vers un framework JavaScript interne, à partir des spécifications et du code existant.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Pratique de l'IA en développement</h2>
+  <ul>
+    <li><strong>Automatiser sans perdre en fiabilité</strong> : skill Claude Code qui prépare les mises en production (scope, dépendances, gates CI, monitoring de l'intégration, release notes, tags) ; 1 h 30 → 15 min par release, et une régression détectée qu'une campagne de tests 100 % verte avait manquée.</li>
+    <li><strong>Utiliser l'IA en sécurité</strong> : lecture seule sur les environnements partagés, secrets hors des prompts, rien de publié sans revue humaine, chaque erreur transformée en règle permanente.</li>
+    <li><strong>Donner le bon contexte aux outils IA</strong> : base de code legacy rendue « agent-ready » (19 documents, 6 AGENTS.md) et réutilisée pour une montée de version majeure ; plugin d'outillage IA publié pour l'équipe.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Compétences</h2>
+  <dl class="skills">
+    <dt>Senior</dt><dd>Java · TypeScript · Node.js · MongoDB</dd>
+    <dt>Confirmé</dt><dd>Architecture distribuée / event-driven · AWS (Lambda, Kinesis, SQS, Step Functions) · Azure (APIM, Application Gateway) · Terraform · CI/CD Jenkins · release management · code review · VueJS</dd>
+    <dt>Intermédiaire</dt><dd>MySQL · Tomcat · Chef · Linux</dd>
+    <dt>En exploration</dt><dd>Développement d'agents et d'applications LLM (Claude API, LangChain4j, function calling) · Python / FastAPI · GitHub Actions</dd>
+    <dt>Méthodes</dt><dd>Scrum, SAFe (PI Planning) · post-mortems, monitoring · OAuth 2 / PKCE, MFA, remédiation de vulnérabilités, OWASP</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Projet personnel</h2>
+  <div class="entry-block">
+    <div class="entry"><b>Translate-Flow</b></div>
+    <p class="desc">Application LLM en ligne : traduction de webtoons (OCR → inpainting → traduction Claude API → mise en page). Prompt système paramétrable, reprise manuelle des erreurs du modèle, coût par appel maîtrisé. Python / FastAPI, VueJS, Terraform, Scaleway.</p>
+  </div>
+  <div class="entry-block">
+    <p class="desc"><strong>Français</strong> langue maternelle · <strong>Anglais</strong> B2, ~30 % du temps de travail en anglais</p>
+  </div>
+</section>
+
+</body>
+</html>
